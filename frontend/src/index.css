@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: #050505;
+  color: #e8e8e8;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar        { width: 3px; height: 3px; }
+::-webkit-scrollbar-track  { background: #0a0a0a; }
+::-webkit-scrollbar-thumb  { background: #2e2e2e; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+/* Pulse dot for live indicator */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* Price flash */
+@keyframes flash-green { 0%,100% { color: inherit; } 40% { color: #22c55e; } }
+@keyframes flash-red   { 0%,100% { color: inherit; } 40% { color: #ef4444; } }
+.flash-green { animation: flash-green 0.6s ease-out; }
+.flash-red   { animation: flash-red   0.6s ease-out; }
+
+/* Alert toast progress bar */
+@keyframes shrink { from { width: 100%; } to { width: 0%; } }
